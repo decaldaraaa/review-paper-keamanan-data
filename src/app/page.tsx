@@ -1,6 +1,13 @@
 // File: src/app/page.tsx
 import React from 'react';
-import { PageWrapper, ArticleHeader, Section, GridInfo, ArticleFooter } from '../components/ArticleUI';
+import { 
+  PageWrapper, 
+  ArticleHeader, 
+  Section, 
+  GridInfo, 
+  RelatedArticle, 
+  ArticleFooter 
+} from '../components/ArticleUI';
 
 export default function ArticlePage() {
   return (
@@ -8,82 +15,77 @@ export default function ArticlePage() {
       
       {/* 1. HEADER ARTIKEL */}
       <ArticleHeader 
-        title="Review Jurnal: Autentikasi JWT Berbasis Perilaku Pengguna"
+        title="Review Jurnal: Enhancing JWT Authentication and Authorization in Web Applications Based on User Behavior History"
         author="Kunto Rossindu Hidayattullah"
         date="Sains Data UNS"
         tags={["Keamanan Data", "Cybersecurity", "JSON Web Token"]}
       />
 
-      {/* 2. KONTEN PENDAHULUAN */}
-      <Section title="Latar Belakang yang Diangkat">
+      {/* 2. PENDAHULUAN & MASALAH */}
+      <Section title="Latar Belakang">
         <p>
-          Seiring pesatnya perkembangan layanan web modern, kebutuhan akan sistem autentikasi dan otorisasi yang aman menjadi sangat krusial. Saat ini, <strong>JSON Web Tokens (JWT)</strong> berdasarkan standar RFC 7519 telah diadopsi secara luas sebagai standar industri untuk menangani sesi pengguna tanpa membebani server (<em>stateless</em>).
+          Dalam ekosistem pengembangan web modern, <em>JSON Web Tokens</em> (JWT) telah menjadi standar de facto untuk menangani autentikasi dan otorisasi karena sifatnya yang <em>stateless</em> dan efisien[cite: 1201]. Namun, terdapat celah keamanan signifikan: token ini tidak menyimpan informasi mengenai sejarah perilaku pengguna[cite: 1202]. 
         </p>
         <p>
-          Meskipun sangat efisien, JWT memiliki celah konseptual. Token JWT standar bersifat statis dan <strong>tidak menyimpan informasi mengenai sejarah perilaku pengguna (<em>user behavior history</em>)</strong>. Artinya, jika sebuah token berhasil dicuri oleh peretas, sistem tidak memiliki mekanisme bawaan untuk mencurigai anomali tersebut karena tokennya dianggap sah. Oleh karena itu, penelitian yang dilakukan oleh Ahmet Bucko dkk ini bertujuan untuk meningkatkan tingkat kepercayaan (<em>trustworthiness</em>) autentikasi dengan cara mengevaluasi kebiasaan <em>login</em> pengguna.
+          Hal ini menyebabkan risiko tinggi terhadap serangan <em>session hijacking</em> atau pencurian token. Jika sebuah token valid dicuri, sistem tidak dapat membedakan apakah akses tersebut dilakukan oleh pengguna asli atau penyusup. Penelitian oleh Ahmet Bucko dkk. (2023) ini mengusulkan solusi untuk meningkatkan kepercayaan (<em>trustworthiness</em>) identitas pengguna dengan mengevaluasi riwayat perilaku mereka secara dinamis[cite: 1203].
         </p>
       </Section>
 
-      {/* 3. METODE YANG DIUSULKAN */}
-      <Section number="01" title="Metode yang Diusulkan">
+      {/* 3. METODOLOGI: POIN & PERSENTASE */}
+      <Section number="01" title="Metode Kalkulasi Kredibilitas">
         <p>
-          Penelitian ini mengusulkan sebuah pendekatan autentikasi dinamis di mana pengguna "mengatur" sendiri Tingkat Kepercayaan (<em>Level of Credibility</em>) mereka berdasarkan perilaku interaksi dengan sistem. Sistem akan mengevaluasi tiga parameter utama saat pengguna mencoba <em>login</em> menggunakan rumus matematis berbasis persentase:
+          Peneliti mengusulkan sistem penilaian otomatis yang mengevaluasi tiga parameter utama setiap kali pengguna melakukan interaksi login[cite: 1204, 1616]:
         </p>
         
-        <ul className="list-disc pl-6 space-y-2 mt-4 text-slate-700">
-          <li><strong>Jumlah Percobaan Login (Number of Retries):</strong> Keberhasilan login di percobaan pertama mendapat poin maksimal (70%). Kegagalan berulang akan mereset persentase ke 0%.</li>
-          <li><strong>Konsistensi IP Address:</strong> Login dari IP yang sama dengan sesi sebelumnya menambah nilai (20%), sedangkan pergantian IP secara drastis akan membatalkan poin.</li>
-          <li><strong>Tipe User-Agent:</strong> Penggunaan browser atau perangkat yang sama memberikan tambahan bobot (10%).</li>
+        <ul className="list-disc pl-6 space-y-2 text-slate-700">
+          <li><strong>Jumlah Percobaan (Retries):</strong> Menghitung berapa kali pengguna gagal memasukkan password[cite: 1619].</li>
+          <li><strong>Konsistensi IP:</strong> Membandingkan alamat IP saat ini dengan riwayat login sebelumnya[cite: 1624].</li>
+          <li><strong>User-Agent:</strong> Memastikan perangkat atau browser yang digunakan tetap konsisten[cite: 1628].</li>
         </ul>
 
-        <p className="mt-4 font-medium text-blue-800 bg-blue-50 p-4 rounded-xl border border-blue-100">
-          <strong>Mekanisme Keputusan:</strong> Jika total persentase kepercayaan mencapai <strong>di atas 80%</strong>, token JWT langsung diterbitkan. Jika di bawah 80%, sistem memicu <em>Challenge Generation</em> berupa pengiriman kode rahasia ke <em>e-mail</em> pengguna sebagai verifikasi ekstra.
+        <p className="mt-4">
+          Terdapat dua pendekatan yang diuji: sistem berbasis poin kumulatif dan sistem berbasis persentase normalisasi[cite: 1593]. Jika tingkat kepercayaan pengguna berada di bawah ambang batas (80%), sistem akan memicu <em>Challenge Generation</em> berupa pengiriman kode verifikasi ke email pengguna untuk membuktikan identitas aslinya sebelum token JWT diberikan[cite: 1657, 1669].
         </p>
       </Section>
 
-      {/* 4. TECH STACK IMPLEMENTASI */}
-      <Section number="02" title="Tech Stack untuk Implementasi">
+      {/* 4. IMPLEMENTASI & TECH STACK */}
+      <Section number="02" title="Implementasi Teknis">
         <p>
-          Untuk membuktikan kelayakan teori ini, peneliti membangun sebuah arsitektur <em>prototype</em> layanan transaksi yang aman. Teknologi yang digunakan sangat relevan dengan ekosistem pengembangan perangkat lunak <em>enterprise</em> saat ini:
+          Solusi ini diimplementasikan ke dalam sebuah layanan transaksi yang aman untuk menguji performa dan efektivitas algoritma penilaian risiko tersebut[cite: 1207]. Berikut adalah rincian teknologi yang digunakan:
         </p>
         
         <GridInfo items={[
-          { name: "Framework & Bahasa", desc: "Aplikasi dibangun di atas .NET Version 6.0 menggunakan bahasa pemrograman C#." },
-          { name: "Database Engine", desc: "PostgreSQL digunakan untuk menyimpan data kredensial dan riwayat pengguna." },
-          { name: "Arsitektur API", desc: "Menggunakan pendekatan RESTful API dengan representasi antarmuka SWAGGER (OpenAPI)." },
-          { name: "ORM & Service", desc: "Entity Framework Core (Code-First) dan Background Worker untuk task asinkron." }
+          { name: "Backend Framework", desc: ".NET Version 6.0 dengan bahasa pemrograman C#[cite: 1206, 1502]." },
+          { name: "Database Engine", desc: "PostgreSQL untuk menyimpan data kredensial dan state perilaku pengguna[cite: 1503]." },
+          { name: "API Architecture", desc: "REST Technology dengan dokumentasi antarmuka melalui Swagger/OpenAPI[cite: 1503, 1505]." },
+          { name: "ORM & Migration", desc: "Entity Framework Core untuk manajemen skema database melalui pendekatan Code-First[cite: 1506]." }
         ]} />
       </Section>
 
       {/* 5. FUTURE WORK */}
-      <Section number="03" title="Pengembangan Selanjutnya (Future Work)">
+      <Section number="03" title="Pengembangan Selanjutnya">
         <p>
-          Meskipun metode autentikasi berbasis perilaku ini terbukti meningkatkan keamanan, terdapat beberapa batasan yang membuka ruang bagi pengembangan sistem di masa depan:
+          Berdasarkan hasil pengujian, peneliti mengidentifikasi beberapa area pengembangan untuk penelitian di masa mendatang demi menyempurnakan sistem ini[cite: 1786]:
         </p>
-        <ul className="list-decimal pl-6 space-y-3 mt-4 text-slate-700">
-          <li>
-            <strong>Adaptasi untuk Pengguna Mobile:</strong> Sistem saat ini cukup "menghukum" pengguna yang IP <em>address</em>-nya sering berubah. Diperlukan toleransi algoritma khusus bagi pengguna jaringan seluler (4G/5G) yang IP-nya sangat dinamis.
-          </li>
-          <li>
-            <strong>Penerapan Log Management Khusus:</strong> Menyimpan riwayat perilaku di database relasional biasa (seperti PostgreSQL) akan membebani sistem jika skala pengguna sangat besar. Sangat disarankan untuk bermigrasi ke sistem <em>logging</em> khusus seperti <strong>Elastic Search</strong>.
-          </li>
-          <li>
-            <strong>Integrasi Machine Learning:</strong> Alih-alih menggunakan parameter persentase statis yang ditulis manual, pendekatan <em>Reinforcement Learning</em> (RL) dapat diterapkan agar sistem keamanan bisa belajar dan beradaptasi mandiri terhadap pola serangan siber terbaru.
-          </li>
+        <ul className="space-y-3 text-slate-700">
+          <li><strong>Adaptasi Mobile:</strong> Algoritma perlu disesuaikan agar tidak menghukum pengguna seluler yang sering mengalami perubahan IP dinamis secara wajar[cite: 1777].</li>
+          <li><strong>Logging Skala Besar:</strong> Migrasi dari database relasional ke teknologi logging khusus seperti <em>Elastic Search</em> untuk pemrosesan data perilaku yang lebih cepat[cite: 1783, 1784].</li>
+          <li><strong>Machine Learning:</strong> Penerapan <em>Reinforcement Learning</em> (RL) untuk mengoptimalkan penentuan bobot parameter secara otomatis berdasarkan pola ancaman terbaru[cite: 1773, 1776].</li>
         </ul>
       </Section>
 
-      {/* 6. KESIMPULAN */}
-      <Section number="04" title="Kesimpulan">
-        <p>
-          Model keamanan data tidak lagi cukup hanya dengan mengandalkan <em>password</em> yang benar. Autentikasi JWT yang diperkuat dengan analisis <em>user behavior</em> menawarkan jalan tengah yang sangat efisien: memberikan pengalaman akses instan bagi pengguna sah yang perilakunya wajar, sekaligus membangun dinding verifikasi tebal ketika terdeteksi aktivitas yang mencurigakan.
-        </p>
-      </Section>
+      {/* 6. LINK KE ARTIKEL SEBELUMNYA (IPBD) */}
+      <RelatedArticle 
+        title="Membangun Fondasi Big Data: Skalabilitas, Fault Tolerance, dan Arsitektur Data Modern"
+        desc="Eksplorasi mendalam mengenai karakteristik 5V Big Data, CAP Theorem, hingga strategi scaling sistem terdistribusi untuk menangani volume data raksasa."
+        url="https://artikel-ipbd.vercel.app/"
+      />
 
       {/* 7. DAFTAR PUSTAKA */}
       <ArticleFooter references={[
-        "Ahmet Bucko, Kamer Vishi, Bujar Krasniqi, Blerim Rexha. <em>Enhancing JWT Authentication and Authorization in Web Applications Based on User Behavior History</em>. Computers (MDPI), 2023. DOI: 10.3390/computers12040078",
-        "M. Jones, J. Bradley, N. Sakimura. <em>RFC 7519: JSON Web Token (JWT)</em>. Internet Engineering Task Force (IETF), 2015."
+        "Ahmet Bucko, Kamer Vishi, Bujar Krasniqi, Blerim Rexha. <em>Enhancing JWT Authentication and Authorization in Web Applications Based on User Behavior History</em>. Computers (MDPI), 2023.",
+        "M. Jones, J. Bradley, N. Sakimura. <em>RFC 7519: JSON Web Token (JWT)</em>. IETF, 2015.",
+        "Taufiq Odhi Dwi Putra. <em>Materi Kuliah Keamanan Data: Autentikasi & Otorisasi</em>."
       ]} />
 
     </PageWrapper>

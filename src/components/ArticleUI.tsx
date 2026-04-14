@@ -74,3 +74,32 @@ export const ArticleFooter = ({ references }: { references: string[] }) => (
     </ul>
   </footer>
 );
+
+// Tambahkan komponen ini ke dalam src/components/ArticleUI.tsx
+
+export const RelatedArticle = ({ title, desc, url }: { title: string, desc: string, url: string }) => (
+  <a 
+    href={url} 
+    target="_blank" 
+    rel="noopener noreferrer" 
+    className="block mt-16 p-6 bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-100 rounded-2xl hover:shadow-lg transition-all group"
+  >
+    <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div className="flex-1">
+        <h4 className="text-xs font-bold text-blue-600 uppercase tracking-[0.2em] mb-2">Baca Artikel Lainnya</h4>
+        <h3 className="text-xl font-bold text-slate-900 group-hover:text-blue-700 transition-colors leading-tight">
+          {title}
+        </h3>
+        <p className="text-slate-600 mt-2 text-sm line-clamp-2">
+          {desc}
+        </p>
+      </div>
+      <div className="flex items-center text-blue-600 font-bold text-sm whitespace-nowrap">
+        Buka Artikel
+        <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 ml-2 group-hover:translate-x-2 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+        </svg>
+      </div>
+    </div>
+  </a>
+);
