@@ -63,19 +63,7 @@ export const GridInfo = ({ items }: { items: { name: string, desc: string }[] })
   </ul>
 );
 
-// Komponen Daftar Pustaka
-export const ArticleFooter = ({ references }: { references: string[] }) => (
-  <footer className="mt-16 pt-8 border-t-2 border-slate-100">
-    <h3 className="text-lg font-extrabold text-slate-900 mb-4 uppercase tracking-wider">Referensi Jurnal</h3>
-    <ul className="space-y-3 text-sm text-slate-500 pl-4 list-decimal marker:text-blue-500 marker:font-bold">
-      {references.map((ref, idx) => (
-        <li key={idx} className="hover:text-blue-600 transition-colors" dangerouslySetInnerHTML={{ __html: ref }} />
-      ))}
-    </ul>
-  </footer>
-);
-
-// Tambahkan komponen ini ke dalam src/components/ArticleUI.tsx
+// Tambahkan di file src/components/ArticleUI.tsx
 
 export const RelatedArticle = ({ title, desc, url }: { title: string, desc: string, url: string }) => (
   <a 
@@ -85,8 +73,8 @@ export const RelatedArticle = ({ title, desc, url }: { title: string, desc: stri
     className="block mt-16 p-6 bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-100 rounded-2xl hover:shadow-lg transition-all group"
   >
     <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-      <div className="flex-1">
-        <h4 className="text-xs font-bold text-blue-600 uppercase tracking-[0.2em] mb-2">Baca Artikel Lainnya</h4>
+      <div className="flex-1 text-left">
+        <h4 className="text-xs font-bold text-blue-600 uppercase tracking-[0.2em] mb-2">BACA ARTIKEL LAINNYA</h4>
         <h3 className="text-xl font-bold text-slate-900 group-hover:text-blue-700 transition-colors leading-tight">
           {title}
         </h3>
@@ -102,4 +90,16 @@ export const RelatedArticle = ({ title, desc, url }: { title: string, desc: stri
       </div>
     </div>
   </a>
+);
+
+// Komponen Daftar Pustaka
+export const ArticleFooter = ({ references }: { references: string[] }) => (
+  <footer className="mt-16 pt-8 border-t-2 border-slate-100">
+    <h3 className="text-lg font-extrabold text-slate-900 mb-4 uppercase tracking-wider">Referensi Jurnal</h3>
+    <ul className="space-y-3 text-sm text-slate-500 pl-4 list-decimal marker:text-blue-500 marker:font-bold">
+      {references.map((ref, idx) => (
+        <li key={idx} className="hover:text-blue-600 transition-colors" dangerouslySetInnerHTML={{ __html: ref }} />
+      ))}
+    </ul>
+  </footer>
 );
