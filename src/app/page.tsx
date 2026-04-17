@@ -90,8 +90,7 @@ export default function ArticlePage() {
 
       {/* 8. DAFTAR PUSTAKA */}
       <ArticleFooter references={[
-        "Ahmet Bucko, Kamer Vishi, Bujar Krasniqi, Blerim Rexha. <em>Enhancing JWT Authentication and Authorization in Web Applications Based on User Behavior History</em>. Computers (MDPI), 2023. DOI: 10.3390/computers12040078",
-        "M. Jones, J. Bradley, N. Sakimura. <em>RFC 7519: JSON Web Token (JWT)</em>. Internet Engineering Task Force (IETF), 2015."
+        "Ahmet Bucko, Kamer Vishi, Bujar Krasniqi, Blerim Rexha. <em>Enhancing JWT Authentication and Authorization in Web Applications Based on User Behavior History</em>. Computers (MDPI), 2023. DOI: 10.3390/computers12040078"
       ]} />
 
     </PageWrapper>
